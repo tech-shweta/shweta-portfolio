@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ============================================================
+       META TAGS
+       - charset: supports all characters
+       - viewport: makes site responsive on mobile
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shweta Singh | Data Analyst</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' style='background:%23e63946'><text x='50' y='72' font-size='55' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>SS</text></svg>">
+
+  <!-- ============================================================
+       GOOGLE FONTS
+       - Bebas Neue → bold display font for headings
+       - DM Sans    → clean readable font for body text
+       ============================================================ -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       FONT AWESOME — free icon library
+       Used for: LinkedIn, Email, Instagram, skill icons, arrows
+       ============================================================ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- ============================================================
+       YOUR STYLESHEET
+       All colors, fonts, spacing and layout live in style.css
+       ============================================================ -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       CUSTOM CURSOR
+       - Small red dot + hollow circle that follows the mouse
+       - Controlled in script.js
+       ============================================================ -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       - Fixed at top, always visible while scrolling
+       - Left: your name logo | Right: section links
+       ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-logo">Shweta<span>.</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger icon — only visible on mobile -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SECTION 1: HERO / LANDING
+       - Split layout: LEFT = text content, RIGHT = your photo
+       - Tinted grain background (like Abhishek's)
+       - Typewriter cycling through job titles
+       ============================================================ -->
+  <section id="hero">
+
+    <!-- ✦ GRAIN OVERLAY — creates the tinted noise texture effect -->
+    <!-- This div sits over the background and adds the film grain -->
+    <div class="grain-overlay"></div>
+
+    <!-- Red glow orb in background for depth -->
+    <div class="hero-glow"></div>
+
+    <!-- Subtle red grid lines in background -->
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+
+      <!-- LEFT SIDE: All the text -->
+      <div class="hero-left">
+
+        <p class="hero-greeting">Hello, I'm</p>
+
+        <!-- UPDATED: Shortened to Shweta Singh -->
+        <h1 class="hero-name">Shweta<br /><span>Singh</span></h1>
+
+        <!-- ======================================================
+             TYPEWRITER EFFECT
+             - Words are defined in script.js — easy to change
+             - "typewriter" id is where animated text appears
+             - "cursor-blink" is the blinking | character
+             ====================================================== -->
+        <div class="hero-typewriter">
+          <span class="static-text">I am a </span>
+          <span class="typewriter" id="typewriter"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-tagline">Turning raw data into real decisions — one dashboard at a time.</p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <!-- Make sure your CV is saved as assets/cv.pdf -->
+          <a href="assets/cv.pdf" download class="btn-secondary">Download CV</a>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE: Your profile photo -->
+      <!-- ======================================================
+           PROFILE PHOTO
+           - Save your photo as: assets/images/profile.jpg
+           - The circle crop + red border ring is done in CSS
+           - onerror shows initials if image file is missing
+           ====================================================== -->
+      <div class="hero-right">
+        <div class="profile-photo-wrapper">
+          <!-- Decorative red ring that rotates around the photo -->
+          <div class="photo-ring"></div>
+          <div class="profile-photo">
+            <img
+              src="assets/images/profile.jpg"
+              alt="Shweta Singh"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <!-- Fallback: shows initials if photo not found -->
+            <div class="photo-fallback" style="display:none;">SS</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll down bouncing indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll Down</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: ABOUT ME
+       - Left: bio paragraphs + education timeline
+       - Right: stat cards + certifications list
+       ============================================================ -->
+  <section id="about">
+
+    <div class="section-header reveal">
+      <h2>About <span>Me</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-container">
+
+      <!-- LEFT: Bio + Education -->
+      <div class="about-left reveal">
+
+        <p class="about-bio">
+          I'm a <strong>Data Analyst</strong> with an MBA in Business Intelligence & Analytics
+          from Jain (Deemed-to-be) University, Bangalore. With a strong foundation in Computer
+          Applications and Data Science, I specialize in transforming complex datasets into clear,
+          actionable insights using <strong>Power BI, SQL, Python</strong> and advanced analytics.
+        </p>
+
+        <p class="about-bio">
+          I've worked with industry leaders like <strong>Tata Steel</strong> and
+          <strong>Infotact Solutions</strong>, building end-to-end BI solutions, automating
+          forecasting pipelines, and delivering dashboards that drove real business decisions.
+          I'm passionate about bridging the gap between <strong>technical data</strong> and
+          <strong>business strategy</strong>.
+        </p>
+
+        <!-- Education Timeline -->
+        <!-- To add a degree: copy one .education-item block and edit -->
+        <div class="education">
+          <h3>Education</h3>
+
+          <div class="education-item">
+            <div class="edu-dot"></div>
+            <div class="edu-info">
+              <h4>MBA — Business Intelligence & Analytics</h4>
+              <p>Jain (Deemed-to-be University), Bangalore</p>
+              <span>2023 – 2025</span>
+            </div>
+          </div>
+
+          <div class="education-item">
+            <div class="edu-dot"></div>
+            <div class="edu-info">
+              <h4>BCA — Data Science</h4>
+              <p>Arka Jain University, Jamshedpur</p>
+              <span>2019 – 2022</span>
+            </div>
+          </div>
+
+          <div class="education-item">
+            <div class="edu-dot"></div>
+            <div class="edu-info">
+              <h4>ISC — Pure Science</h4>
+              <p>Srikrishna Public School</p>
+              <span>2017 – 2019</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Stats + Certifications -->
+      <div class="about-right reveal">
+
+        <!-- Quick stat numbers — update as you grow -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>2025</h3>
+            <p>MBA Graduate</p>
+          </div>
+          <div class="stat-card">
+            <h3>10+</h3>
+            <p>Projects Completed</p>
+          </div>
+          <div class="stat-card">
+            <h3>5+</h3>
+            <p>Certifications</p>
+          </div>
+          <div class="stat-card">
+            <h3>10+</h3>
+            <p>Tools Mastered</p>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <!-- To add one: copy an <li> and edit the text -->
+        <div class="certifications">
+          <h3>Certifications</h3>
+          <ul>
+            <li><i class="fas fa-certificate"></i> Oracle Analytics Cloud Professional — 2025</li>
+            <li><i class="fas fa-certificate"></i> JPMorgan Chase — Excel Skills Job Simulation</li>
+            <li><i class="fas fa-certificate"></i> Cisco — Data Analytics Essentials</li>
+            <li><i class="fas fa-certificate"></i> HP Enterprise — Professional Certification</li>
+            <li><i class="fas fa-certificate"></i> Android App Development</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: SKILLS & TOOLS
+       - UPDATED: No percentage bars anymore
+       - Clean icon badge grid grouped by category
+       - Includes AI tools section
+       ============================================================ -->
+  <section id="skills">
+
+    <div class="section-header reveal">
+      <h2>Skills & <span>Tools</span></h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">Technologies & tools I work with</p>
+    </div>
+
+    <div class="skills-badges-container">
+
+      <!-- --------------------------------------------------------
+           CATEGORY 1: Data & BI Tools
+           To add a tool: copy one .skill-badge and edit icon + name
+           -------------------------------------------------------- -->
+      <div class="skill-group reveal">
+        <h3><i class="fas fa-chart-bar"></i> Data & BI Tools</h3>
+        <div class="skill-badges-grid">
+          <div class="skill-badge"><i class="fas fa-chart-pie"></i><span>Power BI</span></div>
+          <div class="skill-badge"><i class="fas fa-project-diagram"></i><span>Tableau</span></div>
+          <div class="skill-badge"><i class="fas fa-table"></i><span>Excel</span></div>
+          <div class="skill-badge"><i class="fas fa-cloud"></i><span>Oracle Analytics Cloud</span></div>
+          <div class="skill-badge"><i class="fas fa-chart-line"></i><span>DAX</span></div>
+          
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------
+           CATEGORY 2: Programming & Databases
+           -------------------------------------------------------- -->
+      <div class="skill-group reveal">
+        <h3><i class="fas fa-code"></i> Programming & Databases</h3>
+        <div class="skill-badges-grid">
+          <div class="skill-badge"><i class="fab fa-python"></i><span>Python</span></div>
+          <div class="skill-badge"><i class="fas fa-database"></i><span>SQL (MySQL)</span></div>
+    
+          <div class="skill-badge"><i class="fab fa-java"></i><span>Java</span></div>
+          <div class="skill-badge"><i class="fas fa-sitemap"></i><span>Database Design</span></div>
+          <div class="skill-badge"><i class="fas fa-cogs"></i><span>Pandas & NumPy</span></div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------
+           CATEGORY 3: Machine Learning & Analytics
+           -------------------------------------------------------- -->
+      <div class="skill-group reveal">
+        <h3><i class="fas fa-brain"></i> Machine Learning & Analytics</h3>
+        <div class="skill-badges-grid">
+          <div class="skill-badge"><i class="fas fa-robot"></i><span>Scikit-learn</span></div>
+          <div class="skill-badge"><i class="fas fa-wave-square"></i><span>Time Series (ARIMA)</span></div>
+   
+          <div class="skill-badge"><i class="fas fa-percentage"></i><span>Statistical Analysis</span></div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------
+           CATEGORY 4: AI Tools
+           - Added as per your request — shows you're modern & aware
+           -------------------------------------------------------- -->
+      <div class="skill-group reveal">
+        <h3><i class="fas fa-microchip"></i> AI Tools</h3>
+        <div class="skill-badges-grid">
+          <div class="skill-badge"><i class="fas fa-comment-dots"></i><span>Claude (Anthropic)</span></div>
+          <div class="skill-badge"><i class="fas fa-robot"></i><span>ChatGPT</span></div>
+          <div class="skill-badge"><i class="fab fa-github"></i><span>GitHub Copilot</span></div>
+          <div class="skill-badge"><i class="fas fa-magic"></i><span>Granola AI</span></div>
+          <div class="skill-badge"><i class="fas fa-search"></i><span>Perplexity AI</span></div>
+          <div class="skill-badge"><i class="fas fa-pen-nib"></i><span>Notion AI</span></div>
+        </div>
+      </div>
+
+      <!-- --------------------------------------------------------
+           CATEGORY 5: Core Competencies (soft + analytical skills)
+           -------------------------------------------------------- -->
+      <div class="skill-group reveal">
+        <h3><i class="fas fa-star"></i> Core Competencies</h3>
+        <div class="skill-badges-grid">
+          <div class="skill-badge"><i class="fas fa-search-dollar"></i><span>Data Storytelling</span></div>
+          <div class="skill-badge"><i class="fas fa-broom"></i><span>Data Cleaning</span></div>
+          <div class="skill-badge"><i class="fas fa-key"></i><span>KPI Development</span></div>
+
+          <div class="skill-badge"><i class="fas fa-search-plus"></i><span>Exploratory Data Analysis</span></div>
+          <div class="skill-badge"><i class="fas fa-users"></i><span>Stakeholder Communication</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+     SECTION 4: PROJECTS / DASHBOARDS
+     - 2 real projects from MBA final year research
+     - 2 coming soon cards for future projects
+     ============================================================ -->
+<section id="projects">
+
+  <div class="section-header reveal">
+    <h2>My <span>Projects</span></h2>
+    <div class="section-line"></div>
+    <p class="section-subtitle">Real-world data problems. Real solutions.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- --------------------------------------------------------
+         PROJECT CARD 1: Airline Passenger Satisfaction Dashboard
+         - Real MBA final year project
+         - Screenshot saved as: assets/images/airline-satisfaction.png
+         - Replace href="#" with Power BI link when published
+         -------------------------------------------------------- -->
+    <div class="project-card reveal">
+      <div class="project-image">
+        <img src="assets/images/airline-satisfaction.png"
+             alt="Airline Passenger Satisfaction Dashboard"
+             onerror="this.parentElement.classList.add('no-image')" />
+        <div class="project-overlay">
+          <a href="#" target="_blank" class="overlay-btn">View Dashboard</a>
+        </div>
+      </div>
+      <div class="project-info">
+        <h3>✈️ Airline Passenger Satisfaction</h3>
+        <p>Interactive Power BI dashboard analysing 130K+ passengers across satisfaction
+          levels, travel class, gender, and boarding preferences. Identified that 56.45%
+          of passengers were satisfied while uncovering key drivers of dissatisfaction
+          for strategic service improvement.</p>
+        <div class="project-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Data Analysis</span>
+          <span>MBA Project</span>
+        </div>
+        <div class="project-links">
+          <!-- Replace # with your Power BI published link when ready -->
+          <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Dashboard</a>
+          <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------
+         PROJECT CARD 2: Airline Operational Metrics Dashboard
+         - Real MBA final year project
+         - Screenshot saved as: assets/images/airline-operations.png
+         - Replace href="#" with Power BI link when published
+         -------------------------------------------------------- -->
+    <div class="project-card reveal">
+      <div class="project-image">
+        <img src="assets/images/airline-operations.png"
+             alt="Airline Operational Metrics Dashboard"
+             onerror="this.parentElement.classList.add('no-image')" />
+        <div class="project-overlay">
+          <a href="#" target="_blank" class="overlay-btn">View Dashboard</a>
+        </div>
+      </div>
+      <div class="project-info">
+        <h3>🛫 Airline Operational Metrics</h3>
+        <p>Comprehensive operational analytics dashboard tracking 52M journeys,
+          941K cancellations, and 11M delayed flights. Achieved insights into
+          77.78% on-time performance rate with monthly delay trend analysis
+          and carrier-specific bottleneck identification across 20+ airports.</p>
+        <div class="project-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Operations Analytics</span>
+          <span>MBA Project</span>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Dashboard</a>
+          <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------
+         PROJECT CARD 3: Netflix Dashboard (Coming Soon)
+         - You're currently building this from your course
+         - Replace "coming-soon" class with real content when ready
+         -------------------------------------------------------- -->
+    <div class="project-card reveal coming-soon-card">
+      <div class="project-image no-image coming-soon-img">
+      </div>
+      <div class="project-info">
+        <h3>🎬 Netflix Analytics Dashboard</h3>
+        <p>An upcoming Power BI dashboard analysing Netflix content trends,
+          genre performance, viewer patterns, and content distribution insights.
+          Currently in development as part of ongoing BI coursework.</p>
+        <div class="project-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Data Visualization</span>
+          <span>In Progress</span>
+        </div>
+        <div class="project-links">
+          <a href="#" style="opacity:0.4; pointer-events:none;">
+            <i class="fas fa-clock"></i> Coming Soon
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------
+         PROJECT CARD 4: Hospital BI System (Coming Soon)
+         - Planned future project
+         -------------------------------------------------------- -->
+    <div class="project-card reveal coming-soon-card">
+      <div class="project-image no-image coming-soon-img">
+      </div>
+      <div class="project-info">
+        <h3>🏥 Hospital BI System</h3>
+        <p>A planned end-to-end BI solution involving normalized SQL database
+          design for patient data management, appointment scheduling, and
+          resource allocation — with interactive Power BI dashboards for
+          hospital administrators.</p>
+        <div class="project-tags">
+          <span>SQL</span>
+          <span>Power BI</span>
+          <span>Database Design</span>
+          <span>Planned</span>
+        </div>
+        <div class="project-links">
+          <a href="#" style="opacity:0.4; pointer-events:none;">
+            <i class="fas fa-clock"></i> Coming Soon
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ============================================================
+       SECTION 5: WORK EXPERIENCE TIMELINE
+       - Most recent job always goes at TOP
+       - Added TechnoHacks + Sparks Foundation from LinkedIn
+       - To add a new role: copy one .timeline-item block
+       ============================================================ -->
+  <section id="experience">
+
+    <div class="section-header reveal">
+      <h2>Work <span>Experience</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+
+      <!-- JOB 1: Infotact Solutions (Most Recent) -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Mar 2025 – May 2025</span>
+          <h3>Data Analyst Associate</h3>
+          <h4>Infotact Solutions — Bengaluru, Karnataka</h4>
+          <ul>
+            <li>Built end-to-end ML risk prediction system using Logistic Regression, Random Forest, XGBoost & AutoML across 3+ business units</li>
+            <li>Designed interactive Road Dashboard with dynamic scenario analysis for executive decision-making</li>
+            <li>Automated time series forecasting pipeline achieving <strong>15% improvement</strong> in predictive accuracy</li>
+            <li>Reduced decision-making timelines by <strong>30%</strong> through cross-functional collaboration</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- JOB 2: Tata Steel -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Jul 2024 – Oct 2024</span>
+          <h3>Data Analyst Intern</h3>
+          <h4>Tata Steel — Jamshedpur, Jharkhand</h4>
+          <ul>
+            <li>Ensured <strong>99%+ data accuracy</strong> across multiple business units through rigorous cleaning & validation</li>
+            <li>Built Power BI dashboards reducing reporting cycle time by <strong>20%</strong> for 5+ departments</li>
+            <li>Conducted root cause analysis of New Bar Mill operations identifying key sales bottlenecks</li>
+            <li>Translated complex findings into actionable insights for business stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- JOB 3: TechnoHacks EduTech (from LinkedIn) -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Apr 2024 – May 2024</span>
+          <h3>Data Analyst Intern</h3>
+          <h4>TechnoHacks EduTech — Remote</h4>
+          <ul>
+            <li>Automated large datasets using Python, creating incremental reporting workflows</li>
+            <li>Built interactive analytics models for sales prediction, churn analysis & campaign ROI</li>
+            <li>Achieved <strong>10% lift</strong> in model accuracy over baseline across business use cases</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- JOB 4: The Sparks Foundation (from LinkedIn) -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">Jun 2021 – Jul 2021</span>
+          <h3>Data Science & Business Analytics Intern</h3>
+          <h4>The Sparks Foundation — Remote</h4>
+          <ul>
+            <li>Worked on data science and business analytics projects during early career</li>
+            <li>Applied foundational data analysis and visualization techniques</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: CONTACT
+       - Left: availability + contact cards (LinkedIn, Email, Instagram)
+       - Right: contact form (connect to Formspree later for emails)
+       ============================================================ -->
+  <section id="contact">
+
+    <div class="section-header reveal">
+      <h2>Get In <span>Touch</span></h2>
+      <div class="section-line"></div>
+      <p class="section-subtitle">Have a project in mind or want to collaborate? Let's talk!</p>
+    </div>
+
+    <div class="contact-container">
+
+      <!-- LEFT: Status + contact cards -->
+      <div class="contact-left reveal">
+
+        <p class="contact-message">
+          I'm currently <span class="available-dot"></span> <strong>open to opportunities</strong>.
+          Whether it's a full-time role, freelance project, or just a data conversation —
+          feel free to reach out!
+        </p>
+
+        <div class="contact-cards">
+
+          <!-- EMAIL — update address in href and <p> if it changes -->
+          <a href="mailto:captainshweta437@gmail.com" class="contact-card">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail">
+              <h4>Email</h4>
+              <p>captainshweta437@gmail.com</p>
+            </div>
+          </a>
+
+          <!-- LINKEDIN -->
+          <a href="https://linkedin.com/in/shweta-singh-14082b1bb" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div class="contact-detail">
+              <h4>LinkedIn</h4>
+              <p>shweta-singh-14082b1bb</p>
+            </div>
+          </a>
+
+          <!-- INSTAGRAM -->
+          <a href="https://instagram.com/_shweta._singhh" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div class="contact-detail">
+              <h4>Instagram</h4>
+              <p>@_shweta._singhh</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact form -->
+      <!-- NOTE: Connect to Formspree later to actually send emails -->
+      <div class="contact-right reveal">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">
+            Send Message <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>Designed & Built by <span>Shweta Singh</span></p>
+      <p class="footer-copy">© 2025 All Rights Reserved</p>
+    </div>
+    <a href="#hero" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+  </footer>
+
+  <!-- JS always at bottom so HTML loads first -->
+  <script src="script.js"></script>
+
+</body>
+</html>
